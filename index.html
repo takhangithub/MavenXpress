@@ -511,6 +511,47 @@
             color: var(--primary);
         }
 
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            z-index: 2000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .toast.success i {
+            color: var(--success);
+        }
+
+        .toast.error i {
+            color: var(--danger);
+        }
+
         /* Responsive */
         @media (max-width: 1200px) {
             .sidebar {
@@ -649,7 +690,7 @@
                             <i class="fas fa-ship"></i>
                         </div>
                         <div class="stat-info">
-                            <h3>24</h3>
+                            <h3 id="total-vessels">24</h3>
                             <p>Total Vessels</p>
                         </div>
                     </div>
@@ -658,7 +699,7 @@
                             <i class="fas fa-box"></i>
                         </div>
                         <div class="stat-info">
-                            <h3>142</h3>
+                            <h3 id="total-cargos">142</h3>
                             <p>Cargo shipments</p>
                         </div>
                     </div>
@@ -667,7 +708,7 @@
                             <i class="fas fa-anchor"></i>
                         </div>
                         <div class="stat-info">
-                            <h3>8</h3>
+                            <h3 id="vessels-in-port">8</h3>
                             <p>Vessels in port</p>
                         </div>
                     </div>
@@ -676,7 +717,7 @@
                             <i class="fas fa-tools"></i>
                         </div>
                         <div class="stat-info">
-                            <h3>5</h3>
+                            <h3 id="maintenance-tasks">5</h3>
                             <p>Maintenance Tasks</p>
                         </div>
                     </div>
@@ -688,7 +729,7 @@
                 </div>
 
                 <div class="table-container">
-                    <table>
+                    <table id="recent-cargos-table">
                         <thead>
                             <tr>
                                 <th>Cargo ID</th>
@@ -700,50 +741,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>CG-7892</td>
-                                <td>Atlantic Star</td>
-                                <td>Shanghai</td>
-                                <td>Los Angeles</td>
-                                <td><span class="status active">In Transit</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>CG-6541</td>
-                                <td>Pacific Carrier</td>
-                                <td>Rotterdam</td>
-                                <td>Singapore</td>
-                                <td><span class="status pending">Loading</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>CG-3218</td>
-                                <td>Mediterranean Voyager</td>
-                                <td>Hamburg</td>
-                                <td>New York</td>
-                                <td><span class="status active">In Transit</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>CG-9876</td>
-                                <td>Indian Ocean</td>
-                                <td>Dubai</td>
-                                <td>Mumbai</td>
-                                <td><span class="status inactive">Unloading</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                </td>
-                            </tr>
+                            <!-- Will be populated by JavaScript -->
                         </tbody>
                     </table>
                 </div>
@@ -758,25 +756,25 @@
 
                 <div class="search-container">
                     <div class="search-box">
-                        <input type="text" class="form-control" placeholder="Search by vessel name...">
+                        <input type="text" id="vessel-search" class="form-control" placeholder="Search by vessel name...">
                     </div>
-                    <select class="form-control" style="width: 200px;">
+                    <select id="vessel-type-filter" class="form-control" style="width: 200px;">
                         <option value="">All Types</option>
-                        <option value="container">Container Ship</option>
-                        <option value="bulk">Bulk Carrier</option>
-                        <option value="tanker">Tanker</option>
+                        <option value="Container Ship">Container Ship</option>
+                        <option value="Bulk Carrier">Bulk Carrier</option>
+                        <option value="Tanker">Tanker</option>
                     </select>
-                    <select class="form-control" style="width: 200px;">
+                    <select id="vessel-status-filter" class="form-control" style="width: 200px;">
                         <option value="">All Statuses</option>
-                        <option value="active">Active</option>
-                        <option value="inactive">Inactive</option>
-                        <option value="maintenance">Maintenance</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Maintenance">Maintenance</option>
                     </select>
-                    <button class="btn btn-primary"><i class="fas fa-search"></i> Search</button>
+                    <button class="btn btn-primary" id="search-vessels-btn"><i class="fas fa-search"></i> Search</button>
                 </div>
 
                 <div class="table-container">
-                    <table>
+                    <table id="vessels-table">
                         <thead>
                             <tr>
                                 <th>Vessel Name</th>
@@ -789,58 +787,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Atlantic Star</td>
-                                <td>Container Ship</td>
-                                <td>2018</td>
-                                <td>15,000</td>
-                                <td>Pacific Ocean</td>
-                                <td><span class="status active">Active</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Pacific Carrier</td>
-                                <td>Container Ship</td>
-                                <td>2015</td>
-                                <td>12,500</td>
-                                <td>Rotterdam Port</td>
-                                <td><span class="status maintenance">Maintenance</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Mediterranean Voyager</td>
-                                <td>Bulk Carrier</td>
-                                <td>2019</td>
-                                <td>8,000</td>
-                                <td>Atlantic Ocean</td>
-                                <td><span class="status active">Active</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Indian Ocean</td>
-                                <td>Tanker</td>
-                                <td>2016</td>
-                                <td>18,000</td>
-                                <td>Mumbai Port</td>
-                                <td><span class="status inactive">Inactive</span></td>
-                                <td>
-                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                    <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                    <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                                </td>
-                            </tr>
+                            <!-- Will be populated by JavaScript -->
                         </tbody>
                     </table>
                 </div>
@@ -865,28 +812,28 @@
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="cargo-type">Cargo Type</label>
-                                <select id="cargo-type" class="form-control">
+                                <select id="cargo-type" class="form-control" required>
                                     <option value="">Select Cargo Type</option>
-                                    <option value="container">Container</option>
-                                    <option value="bulk">Bulk</option>
-                                    <option value="liquid">Liquid</option>
-                                    <option value="reefer">Reefer</option>
+                                    <option value="Container">Container</option>
+                                    <option value="Bulk">Bulk</option>
+                                    <option value="Liquid">Liquid</option>
+                                    <option value="Reefer">Reefer</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="weight">Weight (tons)</label>
-                                <input type="number" id="weight" class="form-control" placeholder="Enter weight">
+                                <input type="number" id="weight" class="form-control" placeholder="Enter weight" required>
                             </div>
                             <div class="form-group">
                                 <label for="origin">Origin</label>
-                                <input type="text" id="origin" class="form-control" placeholder="Enter origin">
+                                <input type="text" id="origin" class="form-control" placeholder="Enter origin" required>
                             </div>
                             <div class="form-group">
                                 <label for="destination">Destination</label>
-                                <input type="text" id="destination" class="form-control" placeholder="Enter destination">
+                                <input type="text" id="destination" class="form-control" placeholder="Enter destination" required>
                             </div>
                         </div>
-                        <button class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-check"></i> Book Cargo</button>
+                        <button class="btn btn-primary" id="book-cargo-btn" style="margin-top: 20px;"><i class="fas fa-check"></i> Book Cargo</button>
                     </div>
                 </div>
 
@@ -896,32 +843,28 @@
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="cargo-select">Select Cargo</label>
-                                <select id="cargo-select" class="form-control">
+                                <select id="cargo-select" class="form-control" required>
                                     <option value="">Select Cargo</option>
-                                    <option value="CG-7892">CG-7892 (Electronics, Shanghai to LA)</option>
-                                    <option value="CG-6541">CG-6541 (Auto Parts, Rotterdam to Singapore)</option>
-                                    <option value="CG-3218">CG-3218 (Agricultural, Hamburg to NY)</option>
+                                    <!-- Will be populated by JavaScript -->
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="vessel-select">Select Vessel</label>
-                                <select id="vessel-select" class="form-control">
+                                <select id="vessel-select" class="form-control" required>
                                     <option value="">Select Vessel</option>
-                                    <option value="VS-001">Atlantic Star (Container Ship)</option>
-                                    <option value="VS-002">Pacific Carrier (Container Ship)</option>
-                                    <option value="VS-003">Mediterranean Voyager (Bulk Carrier)</option>
+                                    <!-- Will be populated by JavaScript -->
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="loading-date">Loading Date</label>
-                                <input type="date" id="loading-date" class="form-control">
+                                <input type="date" id="loading-date" class="form-control" required>
                             </div>
                             <div class="form-group">
                                 <label for="estimated-arrival">Estimated Arrival</label>
-                                <input type="date" id="estimated-arrival" class="form-control">
+                                <input type="date" id="estimated-arrival" class="form-control" required>
                             </div>
                         </div>
-                        <button class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-link"></i> Allocate Cargo</button>
+                        <button class="btn btn-primary" id="allocate-cargo-btn" style="margin-top: 20px;"><i class="fas fa-link"></i> Allocate Cargo</button>
                     </div>
                 </div>
 
@@ -931,35 +874,57 @@
                         <div class="form-grid">
                             <div class="form-group">
                                 <label for="operation-type">Operation Type</label>
-                                <select id="operation-type" class="form-control">
-                                    <option value="load">Loading</option>
-                                    <option value="unload">Unloading</option>
+                                <select id="operation-type" class="form-control" required>
+                                    <option value="Loading">Loading</option>
+                                    <option value="Unloading">Unloading</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="cargo-operation">Select Cargo</label>
-                                <select id="cargo-operation" class="form-control">
+                                <select id="cargo-operation" class="form-control" required>
                                     <option value="">Select Cargo</option>
-                                    <option value="CG-7892">CG-7892 (Electronics)</option>
-                                    <option value="CG-6541">CG-6541 (Auto Parts)</option>
-                                    <option value="CG-3218">CG-3218 (Agricultural)</option>
+                                    <!-- Will be populated by JavaScript -->
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label for="operation-date">Operation Date</label>
-                                <input type="date" id="operation-date" class="form-control">
+                                <input type="date" id="operation-date" class="form-control" required>
                             </div>
                             <div class="form-group">
                                 <label for="operation-status">Operation Status</label>
-                                <select id="operation-status" class="form-control">
-                                    <option value="scheduled">Scheduled</option>
-                                    <option value="in-progress">In Progress</option>
-                                    <option value="completed">Completed</option>
+                                <select id="operation-status" class="form-control" required>
+                                    <option value="Scheduled">Scheduled</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Completed">Completed</option>
                                 </select>
                             </div>
                         </div>
-                        <button class="btn btn-primary" style="margin-top: 20px;"><i class="fas fa-save"></i> Save Operation</button>
+                        <button class="btn btn-primary" id="save-operation-btn" style="margin-top: 20px;"><i class="fas fa-save"></i> Save Operation</button>
                     </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 30px;">
+                    <h3 class="section-title">Cargo List</h3>
+                </div>
+
+                <div class="table-container">
+                    <table id="cargos-table">
+                        <thead>
+                            <tr>
+                                <th>Cargo ID</th>
+                                <th>Description</th>
+                                <th>Weight (tons)</th>
+                                <th>Origin</th>
+                                <th>Destination</th>
+                                <th>Status</th>
+                                <th>Vessel</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
@@ -978,7 +943,7 @@
 
                 <div class="tab-content active" id="upcoming-tab">
                     <div class="table-container">
-                        <table>
+                        <table id="upcoming-maintenance-table">
                             <thead>
                                 <tr>
                                     <th>Vessel</th>
@@ -990,30 +955,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Pacific Carrier</td>
-                                    <td>Engine Overhaul</td>
-                                    <td>2023-10-15</td>
-                                    <td>14 days</td>
-                                    <td><span class="status pending">Scheduled</span></td>
-                                    <td>
-                                        <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>Indian Ocean</td>
-                                    <td>Hull Cleaning</td>
-                                    <td>2023-10-20</td>
-                                    <td>3 days</td>
-                                    <td><span class="status pending">Scheduled</span></td>
-                                    <td>
-                                        <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
-                                    </td>
-                                </tr>
+                                <!-- Will be populated by JavaScript -->
                             </tbody>
                         </table>
                     </div>
@@ -1021,7 +963,7 @@
 
                 <div class="tab-content" id="in-progress-tab">
                     <div class="table-container">
-                        <table>
+                        <table id="inprogress-maintenance-table">
                             <thead>
                                 <tr>
                                     <th>Vessel</th>
@@ -1033,17 +975,27 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="history-tab">
+                    <div class="table-container">
+                        <table id="history-maintenance-table">
+                            <thead>
                                 <tr>
-                                    <td>Atlantic Star</td>
-                                    <td>Navigation System Upgrade</td>
-                                    <td>2023-10-05</td>
-                                    <td>2023-10-12</td>
-                                    <td><span class="status active">In Progress</span></td>
-                                    <td>
-                                        <button class="action-btn"><i class="fas fa-eye"></i></button>
-                                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
-                                    </td>
+                                    <th>Vessel</th>
+                                    <th>Maintenance Type</th>
+                                    <th>Completed Date</th>
+                                    <th>Duration</th>
+                                    <th>Cost</th>
+                                    <th>Actions</th>
                                 </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated by JavaScript -->
                             </tbody>
                         </table>
                     </div>
@@ -1060,17 +1012,17 @@
                 <div class="accounting-cards">
                     <div class="accounting-card">
                         <h3>Total Revenue</h3>
-                        <div class="amount income">$2,548,750</div>
+                        <div class="amount income" id="total-revenue">$2,548,750</div>
                         <p>Current Fiscal Year</p>
                     </div>
                     <div class="accounting-card">
                         <h3>Operating Costs</h3>
-                        <div class="amount expense">$1,327,350</div>
+                        <div class="amount expense" id="operating-costs">$1,327,350</div>
                         <p>Current Fiscal Year</p>
                     </div>
                     <div class="accounting-card">
                         <h3>Net Profit</h3>
-                        <div class="amount profit">$1,221,400</div>
+                        <div class="amount profit" id="net-profit">$1,221,400</div>
                         <p>Current Fiscal Year</p>
                     </div>
                 </div>
@@ -1083,7 +1035,7 @@
 
                 <div class="tab-content active" id="revenue-tab">
                     <div class="table-container">
-                        <table>
+                        <table id="revenue-table">
                             <thead>
                                 <tr>
                                     <th>Vessel</th>
@@ -1095,30 +1047,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Atlantic Star</td>
-                                    <td>$325,400</td>
-                                    <td>$356,800</td>
-                                    <td>$372,500</td>
-                                    <td>$395,200</td>
-                                    <td>$1,449,900</td>
-                                </tr>
-                                <tr>
-                                    <td>Pacific Carrier</td>
-                                    <td>$285,700</td>
-                                    <td>$302,500</td>
-                                    <td>$315,300</td>
-                                    <td>$328,100</td>
-                                    <td>$1,231,600</td>
-                                </tr>
-                                <tr>
-                                    <td>Mediterranean Voyager</td>
-                                    <td>$198,500</td>
-                                    <td>$210,300</td>
-                                    <td>$225,400</td>
-                                    <td>$232,800</td>
-                                    <td>$867,000</td>
-                                </tr>
+                                <!-- Will be populated by JavaScript -->
                             </tbody>
                         </table>
                     </div>
@@ -1126,7 +1055,7 @@
 
                 <div class="tab-content" id="expenses-tab">
                     <div class="table-container">
-                        <table>
+                        <table id="expenses-table">
                             <thead>
                                 <tr>
                                     <th>Expense Category</th>
@@ -1138,38 +1067,26 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="profitability-tab">
+                    <div class="table-container">
+                        <table id="profitability-table">
+                            <thead>
                                 <tr>
-                                    <td>Fuel</td>
-                                    <td>$285,400</td>
-                                    <td>$296,800</td>
-                                    <td>$312,500</td>
-                                    <td>$325,200</td>
-                                    <td>$1,219,900</td>
+                                    <th>Vessel</th>
+                                    <th>Revenue</th>
+                                    <th>Expenses</th>
+                                    <th>Profit</th>
+                                    <th>Margin</th>
                                 </tr>
-                                <tr>
-                                    <td>Maintenance</td>
-                                    <td>$85,700</td>
-                                    <td>$92,500</td>
-                                    <td>$105,300</td>
-                                    <td>$88,100</td>
-                                    <td>$371,600</td>
-                                </tr>
-                                <tr>
-                                    <td>Port Fees</td>
-                                    <td>$68,500</td>
-                                    <td>$70,300</td>
-                                    <td>$75,400</td>
-                                    <td>$72,800</td>
-                                    <td>$287,000</td>
-                                </tr>
-                                <tr>
-                                    <td>Crew Costs</td>
-                                    <td>$120,500</td>
-                                    <td>$125,300</td>
-                                    <td>$130,400</td>
-                                    <td>$132,800</td>
-                                    <td>$509,000</td>
-                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Will be populated by JavaScript -->
                             </tbody>
                         </table>
                     </div>
@@ -1185,7 +1102,7 @@
                 <h3 class="modal-title">Register New Vessel</h3>
                 <button class="close-modal">&times;</button>
             </div>
-            <form>
+            <form id="vessel-form">
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="vessel-name">Vessel Name</label>
@@ -1195,10 +1112,10 @@
                         <label for="vessel-type">Vessel Type</label>
                         <select id="vessel-type" class="form-control" required>
                             <option value="">Select Type</option>
-                            <option value="container">Container Ship</option>
-                            <option value="bulk">Bulk Carrier</option>
-                            <option value="tanker">Tanker</option>
-                            <option value="roro">Ro-Ro Vessel</option>
+                            <option value="Container Ship">Container Ship</option>
+                            <option value="Bulk Carrier">Bulk Carrier</option>
+                            <option value="Tanker">Tanker</option>
+                            <option value="Ro-Ro Vessel">Ro-Ro Vessel</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1220,9 +1137,9 @@
                     <div class="form-group">
                         <label for="vessel-status">Status</label>
                         <select id="vessel-status" class="form-control" required>
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                            <option value="maintenance">Maintenance</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Maintenance">Maintenance</option>
                         </select>
                     </div>
                 </div>
@@ -1238,26 +1155,23 @@
                 <h3 class="modal-title">Schedule Maintenance</h3>
                 <button class="close-modal">&times;</button>
             </div>
-            <form>
+            <form id="maintenance-form">
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="maintenance-vessel">Select Vessel</label>
                         <select id="maintenance-vessel" class="form-control" required>
                             <option value="">Select Vessel</option>
-                            <option value="VS-001">Atlantic Star</option>
-                            <option value="VS-002">Pacific Carrier</option>
-                            <option value="VS-003">Mediterranean Voyager</option>
-                            <option value="VS-004">Indian Ocean</option>
+                            <!-- Will be populated by JavaScript -->
                         </select>
                     </div>
                     <div class="form-group">
                         <label for="maintenance-type">Maintenance Type</label>
                         <select id="maintenance-type" class="form-control" required>
                             <option value="">Select Type</option>
-                            <option value="engine">Engine Maintenance</option>
-                            <option value="hull">Hull Cleaning</option>
-                            <option value="navigation">Navigation System</option>
-                            <option value="other">Other</option>
+                            <option value="Engine Maintenance">Engine Maintenance</option>
+                            <option value="Hull Cleaning">Hull Cleaning</option>
+                            <option value="Navigation System">Navigation System</option>
+                            <option value="Other">Other</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -1269,6 +1183,10 @@
                         <input type="number" id="maintenance-duration" class="form-control" required min="1">
                     </div>
                     <div class="form-group">
+                        <label for="maintenance-cost">Estimated Cost ($)</label>
+                        <input type="number" id="maintenance-cost" class="form-control" required min="0">
+                    </div>
+                    <div class="form-group">
                         <label for="maintenance-description">Description</label>
                         <textarea id="maintenance-description" class="form-control" rows="3"></textarea>
                     </div>
@@ -1278,7 +1196,74 @@
         </div>
     </div>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Operation completed successfully</span>
+    </div>
+
     <script>
+        // Data storage
+        let vessels = JSON.parse(localStorage.getItem('vessels')) || [
+            { id: 'VS-001', name: 'Atlantic Star', type: 'Container Ship', year: 2018, capacity: 15000, location: 'Pacific Ocean', status: 'Active' },
+            { id: 'VS-002', name: 'Pacific Carrier', type: 'Container Ship', year: 2015, capacity: 12500, location: 'Rotterdam Port', status: 'Maintenance' },
+            { id: 'VS-003', name: 'Mediterranean Voyager', type: 'Bulk Carrier', year: 2019, capacity: 8000, location: 'Atlantic Ocean', status: 'Active' },
+            { id: 'VS-004', name: 'Indian Ocean', type: 'Tanker', year: 2016, capacity: 18000, location: 'Mumbai Port', status: 'Inactive' }
+        ];
+
+        let cargos = JSON.parse(localStorage.getItem('cargos')) || [
+            { id: 'CG-7892', type: 'Container', weight: 120, origin: 'Shanghai', destination: 'Los Angeles', status: 'In Transit', vessel: 'VS-001' },
+            { id: 'CG-6541', type: 'Container', weight: 85, origin: 'Rotterdam', destination: 'Singapore', status: 'Loading', vessel: 'VS-002' },
+            { id: 'CG-3218', type: 'Bulk', weight: 150, origin: 'Hamburg', destination: 'New York', status: 'In Transit', vessel: 'VS-003' },
+            { id: 'CG-9876', type: 'Liquid', weight: 200, origin: 'Dubai', destination: 'Mumbai', status: 'Unloading', vessel: 'VS-004' }
+        ];
+
+        let maintenanceTasks = JSON.parse(localStorage.getItem('maintenanceTasks')) || [
+            { id: 'MT-001', vesselId: 'VS-002', vesselName: 'Pacific Carrier', type: 'Engine Overhaul', scheduledDate: '2023-10-15', duration: 14, status: 'Scheduled', cost: 125000 },
+            { id: 'MT-002', vesselId: 'VS-004', vesselName: 'Indian Ocean', type: 'Hull Cleaning', scheduledDate: '2023-10-20', duration: 3, status: 'Scheduled', cost: 25000 },
+            { id: 'MT-003', vesselId: 'VS-001', vesselName: 'Atlantic Star', type: 'Navigation System Upgrade', startDate: '2023-10-05', estimatedCompletion: '2023-10-12', duration: 7, status: 'In Progress', cost: 85000 }
+        ];
+
+        let accountingData = JSON.parse(localStorage.getItem('accountingData')) || {
+            revenue: {
+                'VS-001': { Q1: 325400, Q2: 356800, Q3: 372500, Q4: 395200 },
+                'VS-002': { Q1: 285700, Q2: 302500, Q3: 315300, Q4: 328100 },
+                'VS-003': { Q1: 198500, Q2: 210300, Q3: 225400, Q4: 232800 }
+            },
+            expenses: {
+                fuel: { Q1: 285400, Q2: 296800, Q3: 312500, Q4: 325200 },
+                maintenance: { Q1: 85700, Q2: 92500, Q3: 105300, Q4: 88100 },
+                portFees: { Q1: 68500, Q2: 70300, Q3: 75400, Q4: 72800 },
+                crew: { Q1: 120500, Q2: 125300, Q3: 130400, Q4: 132800 }
+            }
+        };
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('vessels', JSON.stringify(vessels));
+            localStorage.setItem('cargos', JSON.stringify(cargos));
+            localStorage.setItem('maintenanceTasks', JSON.stringify(maintenanceTasks));
+            localStorage.setItem('accountingData', JSON.stringify(accountingData));
+        }
+
+        // Show toast notification
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.className = isSuccess ? 'toast success show' : 'toast error show';
+            
+            setTimeout(() => {
+                toast.className = toast.className.replace('show', '');
+            }, 3000);
+        }
+
+        // Generate unique ID
+        function generateId(prefix) {
+            return `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+
         // Navigation functionality
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', function() {
@@ -1298,8 +1283,32 @@
                 // Update section title
                 document.getElementById('section-title').textContent = 
                     this.querySelector('span').textContent;
+                
+                // Refresh section data
+                refreshSectionData(sectionId);
             });
         });
+
+        // Refresh section data
+        function refreshSectionData(sectionId) {
+            switch(sectionId) {
+                case 'dashboard':
+                    refreshDashboard();
+                    break;
+                case 'fleet':
+                    refreshFleet();
+                    break;
+                case 'cargo':
+                    refreshCargo();
+                    break;
+                case 'maintenance':
+                    refreshMaintenance();
+                    break;
+                case 'accounting':
+                    refreshAccounting();
+                    break;
+            }
+        }
 
         // Tab functionality
         document.querySelectorAll('.tab').forEach(tab => {
@@ -1331,10 +1340,24 @@
 
         addVesselBtn.addEventListener('click', () => {
             vesselModal.style.display = 'flex';
+            document.getElementById('vessel-form').reset();
         });
 
         addMaintenanceBtn.addEventListener('click', () => {
             maintenanceModal.style.display = 'flex';
+            document.getElementById('maintenance-form').reset();
+            
+            // Populate vessels dropdown
+            const vesselSelect = document.getElementById('maintenance-vessel');
+            vesselSelect.innerHTML = '<option value="">Select Vessel</option>';
+            vessels.forEach(vessel => {
+                if (vessel.status !== 'Maintenance') {
+                    const option = document.createElement('option');
+                    option.value = vessel.id;
+                    option.textContent = `${vessel.name} (${vessel.type})`;
+                    vesselSelect.appendChild(option);
+                }
+            });
         });
 
         closeModalBtns.forEach(btn => {
@@ -1354,30 +1377,531 @@
             }
         });
 
-        // Sample data for demonstration
-        const vessels = [
-            { name: 'Atlantic Star', type: 'Container Ship', year: 2018, capacity: '15,000', location: 'Pacific Ocean', status: 'Active' },
-            { name: 'Pacific Carrier', type: 'Container Ship', year: 2015, capacity: '12,500', location: 'Rotterdam Port', status: 'Maintenance' },
-            { name: 'Mediterranean Voyager', type: 'Bulk Carrier', year: 2019, capacity: '8,000', location: 'Atlantic Ocean', status: 'Active' },
-            { name: 'Indian Ocean', type: 'Tanker', year: 2016, capacity: '18,000', location: 'Mumbai Port', status: 'Inactive' }
-        ];
-
-        const cargoList = [
-            { id: 'CG-7892', description: 'Electronics', weight: '120', origin: 'Shanghai', destination: 'Los Angeles', status: 'In Transit' },
-            { id: 'CG-6541', description: 'Automotive Parts', weight: '85', origin: 'Rotterdam', destination: 'Singapore', status: 'Loading' },
-            { id: 'CG-3218', description: 'Agricultural Products', weight: '150', origin: 'Hamburg', destination: 'New York', status: 'In Transit' },
-            { id: 'CG-9876', description: 'Petroleum', weight: '200', origin: 'Dubai', destination: 'Mumbai', status: 'Unloading' }
-        ];
-
         // Form submission handlers
-        document.querySelectorAll('form').forEach(form => {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                alert('Form submitted successfully!');
-                vesselModal.style.display = 'none';
-                maintenanceModal.style.display = 'none';
-            });
+        document.getElementById('vessel-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newVessel = {
+                id: generateId('VS'),
+                name: document.getElementById('vessel-name').value,
+                type: document.getElementById('vessel-type').value,
+                year: parseInt(document.getElementById('year-built').value),
+                capacity: parseInt(document.getElementById('capacity').value),
+                location: document.getElementById('current-location').value,
+                status: document.getElementById('vessel-status').value
+            };
+            
+            vessels.push(newVessel);
+            saveData();
+            refreshFleet();
+            refreshDashboard();
+            
+            vesselModal.style.display = 'none';
+            showToast('Vessel registered successfully!');
         });
+
+        document.getElementById('maintenance-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const vesselId = document.getElementById('maintenance-vessel').value;
+            const vessel = vessels.find(v => v.id === vesselId);
+            
+            const newMaintenance = {
+                id: generateId('MT'),
+                vesselId: vesselId,
+                vesselName: vessel.name,
+                type: document.getElementById('maintenance-type').value,
+                scheduledDate: document.getElementById('maintenance-date').value,
+                duration: parseInt(document.getElementById('maintenance-duration').value),
+                cost: parseInt(document.getElementById('maintenance-cost').value),
+                status: 'Scheduled',
+                description: document.getElementById('maintenance-description').value
+            };
+            
+            // Update vessel status to Maintenance
+            vessel.status = 'Maintenance';
+            
+            maintenanceTasks.push(newMaintenance);
+            saveData();
+            refreshMaintenance();
+            refreshFleet();
+            refreshDashboard();
+            
+            maintenanceModal.style.display = 'none';
+            showToast('Maintenance scheduled successfully!');
+        });
+
+        document.getElementById('book-cargo-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const newCargo = {
+                id: generateId('CG'),
+                type: document.getElementById('cargo-type').value,
+                weight: parseInt(document.getElementById('weight').value),
+                origin: document.getElementById('origin').value,
+                destination: document.getElementById('destination').value,
+                status: 'Booked',
+                vessel: null
+            };
+            
+            cargos.push(newCargo);
+            saveData();
+            refreshCargo();
+            refreshDashboard();
+            
+            document.getElementById('booking-tab').querySelector('form').reset();
+            showToast('Cargo booked successfully!');
+        });
+
+        document.getElementById('allocate-cargo-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const cargoId = document.getElementById('cargo-select').value;
+            const vesselId = document.getElementById('vessel-select').value;
+            const loadingDate = document.getElementById('loading-date').value;
+            const estimatedArrival = document.getElementById('estimated-arrival').value;
+            
+            const cargo = cargos.find(c => c.id === cargoId);
+            const vessel = vessels.find(v => v.id === vesselId);
+            
+            if (cargo && vessel) {
+                cargo.vessel = vesselId;
+                cargo.status = 'Loading';
+                cargo.loadingDate = loadingDate;
+                cargo.estimatedArrival = estimatedArrival;
+                
+                saveData();
+                refreshCargo();
+                showToast(`Cargo allocated to ${vessel.name} successfully!`);
+            }
+        });
+
+        document.getElementById('save-operation-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const cargoId = document.getElementById('cargo-operation').value;
+            const operationType = document.getElementById('operation-type').value;
+            const operationDate = document.getElementById('operation-date').value;
+            const operationStatus = document.getElementById('operation-status').value;
+            
+            const cargo = cargos.find(c => c.id === cargoId);
+            
+            if (cargo) {
+                if (operationType === 'Loading') {
+                    cargo.loadingDate = operationDate;
+                    if (operationStatus === 'Completed') {
+                        cargo.status = 'In Transit';
+                    }
+                } else {
+                    cargo.unloadingDate = operationDate;
+                    if (operationStatus === 'Completed') {
+                        cargo.status = 'Delivered';
+                    }
+                }
+                
+                saveData();
+                refreshCargo();
+                showToast(`Operation ${operationType.toLowerCase()} status updated successfully!`);
+            }
+        });
+
+        document.getElementById('search-vessels-btn').addEventListener('click', () => {
+            refreshFleet();
+        });
+
+        document.getElementById('view-all-btn').addEventListener('click', () => {
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+            document.querySelector('[data-section="cargo"]').classList.add('active');
+            
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById('cargo').classList.add('active');
+            
+            document.getElementById('section-title').textContent = 'Cargo Operations';
+        });
+
+        document.getElementById('generate-report-btn').addEventListener('click', () => {
+            // In a real application, this would generate a PDF or Excel report
+            showToast('Report generated successfully! Download will start shortly.');
+        });
+
+        // Refresh functions for each section
+        function refreshDashboard() {
+            // Update stats
+            document.getElementById('total-vessels').textContent = vessels.length;
+            document.getElementById('total-cargos').textContent = cargos.length;
+            document.getElementById('vessels-in-port').textContent = vessels.filter(v => v.location.includes('Port')).length;
+            document.getElementById('maintenance-tasks').textContent = maintenanceTasks.filter(m => m.status === 'Scheduled' || m.status === 'In Progress').length;
+            
+            // Update recent cargos table
+            const recentCargosTable = document.getElementById('recent-cargos-table').querySelector('tbody');
+            recentCargosTable.innerHTML = '';
+            
+            const recentCargos = cargos.slice(0, 5);
+            recentCargos.forEach(cargo => {
+                const vessel = vessels.find(v => v.id === cargo.vessel) || { name: 'Not Assigned' };
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${cargo.id}</td>
+                    <td>${vessel.name}</td>
+                    <td>${cargo.origin}</td>
+                    <td>${cargo.destination}</td>
+                    <td><span class="status ${cargo.status.toLowerCase().replace(' ', '-')}">${cargo.status}</span></td>
+                    <td>
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                    </td>
+                `;
+                recentCargosTable.appendChild(row);
+            });
+        }
+
+        function refreshFleet() {
+            const searchTerm = document.getElementById('vessel-search').value.toLowerCase();
+            const typeFilter = document.getElementById('vessel-type-filter').value;
+            const statusFilter = document.getElementById('vessel-status-filter').value;
+            
+            // Filter vessels
+            const filteredVessels = vessels.filter(vessel => {
+                const matchesSearch = vessel.name.toLowerCase().includes(searchTerm);
+                const matchesType = typeFilter ? vessel.type === typeFilter : true;
+                const matchesStatus = statusFilter ? vessel.status === statusFilter : true;
+                
+                return matchesSearch && matchesType && matchesStatus;
+            });
+            
+            // Update vessels table
+            const vesselsTable = document.getElementById('vessels-table').querySelector('tbody');
+            vesselsTable.innerHTML = '';
+            
+            filteredVessels.forEach(vessel => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${vessel.name}</td>
+                    <td>${vessel.type}</td>
+                    <td>${vessel.year}</td>
+                    <td>${vessel.capacity.toLocaleString()}</td>
+                    <td>${vessel.location}</td>
+                    <td><span class="status ${vessel.status.toLowerCase()}">${vessel.status}</span></td>
+                    <td>
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete" data-id="${vessel.id}"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                vesselsTable.appendChild(row);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.action-btn.delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const vesselId = e.currentTarget.getAttribute('data-id');
+                    if (confirm('Are you sure you want to delete this vessel?')) {
+                        vessels = vessels.filter(v => v.id !== vesselId);
+                        saveData();
+                        refreshFleet();
+                        refreshDashboard();
+                        showToast('Vessel deleted successfully!');
+                    }
+                });
+            });
+        }
+
+        function refreshCargo() {
+            // Update cargo dropdowns
+            const cargoSelect = document.getElementById('cargo-select');
+            const cargoOperation = document.getElementById('cargo-operation');
+            
+            cargoSelect.innerHTML = '<option value="">Select Cargo</option>';
+            cargoOperation.innerHTML = '<option value="">Select Cargo</option>';
+            
+            cargos.filter(c => !c.vessel).forEach(cargo => {
+                const option = document.createElement('option');
+                option.value = cargo.id;
+                option.textContent = `${cargo.id} (${cargo.type}, ${cargo.origin} to ${cargo.destination})`;
+                cargoSelect.appendChild(option);
+            });
+            
+            cargos.forEach(cargo => {
+                const option = document.createElement('option');
+                option.value = cargo.id;
+                option.textContent = `${cargo.id} (${cargo.type}, ${cargo.origin} to ${cargo.destination})`;
+                cargoOperation.appendChild(option);
+            });
+            
+            // Update vessel dropdown
+            const vesselSelect = document.getElementById('vessel-select');
+            vesselSelect.innerHTML = '<option value="">Select Vessel</option>';
+            
+            vessels.filter(v => v.status === 'Active').forEach(vessel => {
+                const option = document.createElement('option');
+                option.value = vessel.id;
+                option.textContent = `${vessel.name} (${vessel.type})`;
+                vesselSelect.appendChild(option);
+            });
+            
+            // Update cargos table
+            const cargosTable = document.getElementById('cargos-table').querySelector('tbody');
+            cargosTable.innerHTML = '';
+            
+            cargos.forEach(cargo => {
+                const vessel = vessels.find(v => v.id === cargo.vessel) || { name: 'Not Assigned' };
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${cargo.id}</td>
+                    <td>${cargo.type}</td>
+                    <td>${cargo.weight}</td>
+                    <td>${cargo.origin}</td>
+                    <td>${cargo.destination}</td>
+                    <td><span class="status ${cargo.status.toLowerCase().replace(' ', '-')}">${cargo.status}</span></td>
+                    <td>${vessel.name}</td>
+                    <td>
+                        <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete" data-id="${cargo.id}"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                cargosTable.appendChild(row);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.action-btn.delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const cargoId = e.currentTarget.getAttribute('data-id');
+                    if (confirm('Are you sure you want to delete this cargo?')) {
+                        cargos = cargos.filter(c => c.id !== cargoId);
+                        saveData();
+                        refreshCargo();
+                        refreshDashboard();
+                        showToast('Cargo deleted successfully!');
+                    }
+                });
+            });
+        }
+
+        function refreshMaintenance() {
+            // Update maintenance tables
+            const upcomingTable = document.getElementById('upcoming-maintenance-table').querySelector('tbody');
+            const inProgressTable = document.getElementById('inprogress-maintenance-table').querySelector('tbody');
+            const historyTable = document.getElementById('history-maintenance-table').querySelector('tbody');
+            
+            upcomingTable.innerHTML = '';
+            inProgressTable.innerHTML = '';
+            historyTable.innerHTML = '';
+            
+            maintenanceTasks.forEach(task => {
+                const row = document.createElement('tr');
+                
+                if (task.status === 'Scheduled') {
+                    row.innerHTML = `
+                        <td>${task.vesselName}</td>
+                        <td>${task.type}</td>
+                        <td>${task.scheduledDate}</td>
+                        <td>${task.duration} days</td>
+                        <td><span class="status pending">${task.status}</span></td>
+                        <td>
+                            <button class="action-btn start-maintenance" data-id="${task.id}"><i class="fas fa-play"></i></button>
+                            <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn delete" data-id="${task.id}"><i class="fas fa-trash"></i></button>
+                        </td>
+                    `;
+                    upcomingTable.appendChild(row);
+                } else if (task.status === 'In Progress') {
+                    row.innerHTML = `
+                        <td>${task.vesselName}</td>
+                        <td>${task.type}</td>
+                        <td>${task.startDate}</td>
+                        <td>${task.estimatedCompletion}</td>
+                        <td><span class="status active">${task.status}</span></td>
+                        <td>
+                            <button class="action-btn complete-maintenance" data-id="${task.id}"><i class="fas fa-check"></i></button>
+                            <button class="action-btn edit"><i class="fas fa-edit"></i></button>
+                        </td>
+                    `;
+                    inProgressTable.appendChild(row);
+                } else if (task.status === 'Completed') {
+                    row.innerHTML = `
+                        <td>${task.vesselName}</td>
+                        <td>${task.type}</td>
+                        <td>${task.completedDate}</td>
+                        <td>${task.duration} days</td>
+                        <td>$${task.cost.toLocaleString()}</td>
+                        <td>
+                            <button class="action-btn"><i class="fas fa-eye"></i></button>
+                        </td>
+                    `;
+                    historyTable.appendChild(row);
+                }
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.start-maintenance').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const taskId = e.currentTarget.getAttribute('data-id');
+                    const task = maintenanceTasks.find(t => t.id === taskId);
+                    
+                    if (task) {
+                        task.status = 'In Progress';
+                        task.startDate = new Date().toISOString().split('T')[0];
+                        
+                        // Calculate estimated completion date
+                        const startDate = new Date(task.startDate);
+                        const completionDate = new Date(startDate);
+                        completionDate.setDate(completionDate.getDate() + task.duration);
+                        task.estimatedCompletion = completionDate.toISOString().split('T')[0];
+                        
+                        saveData();
+                        refreshMaintenance();
+                        showToast('Maintenance started successfully!');
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.complete-maintenance').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const taskId = e.currentTarget.getAttribute('data-id');
+                    const task = maintenanceTasks.find(t => t.id === taskId);
+                    
+                    if (task) {
+                        task.status = 'Completed';
+                        task.completedDate = new Date().toISOString().split('T')[0];
+                        
+                        // Update vessel status back to Active
+                        const vessel = vessels.find(v => v.id === task.vesselId);
+                        if (vessel) {
+                            vessel.status = 'Active';
+                        }
+                        
+                        saveData();
+                        refreshMaintenance();
+                        refreshFleet();
+                        refreshDashboard();
+                        showToast('Maintenance completed successfully!');
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.action-btn.delete').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const taskId = e.currentTarget.getAttribute('data-id');
+                    if (confirm('Are you sure you want to delete this maintenance task?')) {
+                        maintenanceTasks = maintenanceTasks.filter(t => t.id !== taskId);
+                        saveData();
+                        refreshMaintenance();
+                        showToast('Maintenance task deleted successfully!');
+                    }
+                });
+            });
+        }
+
+        function refreshAccounting() {
+            // Calculate totals
+            let totalRevenue = 0;
+            let totalExpenses = 0;
+            
+            for (const vesselId in accountingData.revenue) {
+                for (const quarter in accountingData.revenue[vesselId]) {
+                    totalRevenue += accountingData.revenue[vesselId][quarter];
+                }
+            }
+            
+            for (const category in accountingData.expenses) {
+                for (const quarter in accountingData.expenses[category]) {
+                    totalExpenses += accountingData.expenses[category][quarter];
+                }
+            }
+            
+            const netProfit = totalRevenue - totalExpenses;
+            
+            // Update accounting cards
+            document.getElementById('total-revenue').textContent = `$${totalRevenue.toLocaleString()}`;
+            document.getElementById('operating-costs').textContent = `$${totalExpenses.toLocaleString()}`;
+            document.getElementById('net-profit').textContent = `$${netProfit.toLocaleString()}`;
+            
+            // Update revenue table
+            const revenueTable = document.getElementById('revenue-table').querySelector('tbody');
+            revenueTable.innerHTML = '';
+            
+            for (const vesselId in accountingData.revenue) {
+                const vessel = vessels.find(v => v.id === vesselId);
+                if (vessel) {
+                    const revenue = accountingData.revenue[vesselId];
+                    const total = revenue.Q1 + revenue.Q2 + revenue.Q3 + revenue.Q4;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${vessel.name}</td>
+                        <td>$${revenue.Q1.toLocaleString()}</td>
+                        <td>$${revenue.Q2.toLocaleString()}</td>
+                        <td>$${revenue.Q3.toLocaleString()}</td>
+                        <td>$${revenue.Q4.toLocaleString()}</td>
+                        <td>$${total.toLocaleString()}</td>
+                    `;
+                    revenueTable.appendChild(row);
+                }
+            }
+            
+            // Update expenses table
+            const expensesTable = document.getElementById('expenses-table').querySelector('tbody');
+            expensesTable.innerHTML = '';
+            
+            for (const category in accountingData.expenses) {
+                const expenses = accountingData.expenses[category];
+                const total = expenses.Q1 + expenses.Q2 + expenses.Q3 + expenses.Q4;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${category.charAt(0).toUpperCase() + category.slice(1)}</td>
+                    <td>$${expenses.Q1.toLocaleString()}</td>
+                    <td>$${expenses.Q2.toLocaleString()}</td>
+                    <td>$${expenses.Q3.toLocaleString()}</td>
+                    <td>$${expenses.Q4.toLocaleString()}</td>
+                    <td>$${total.toLocaleString()}</td>
+                `;
+                expensesTable.appendChild(row);
+            }
+            
+            // Update profitability table
+            const profitabilityTable = document.getElementById('profitability-table').querySelector('tbody');
+            profitabilityTable.innerHTML = '';
+            
+            for (const vesselId in accountingData.revenue) {
+                const vessel = vessels.find(v => v.id === vesselId);
+                if (vessel) {
+                    const revenue = accountingData.revenue[vesselId];
+                    const totalRevenue = revenue.Q1 + revenue.Q2 + revenue.Q3 + revenue.Q4;
+                    
+                    // Calculate vessel expenses (simplified - 40% of revenue)
+                    const totalExpenses = totalRevenue * 0.4;
+                    const profit = totalRevenue - totalExpenses;
+                    const margin = (profit / totalRevenue) * 100;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${vessel.name}</td>
+                        <td>$${totalRevenue.toLocaleString()}</td>
+                        <td>$${totalExpenses.toLocaleString()}</td>
+                        <td>$${profit.toLocaleString()}</td>
+                        <td>${margin.toFixed(1)}%</td>
+                    `;
+                    profitabilityTable.appendChild(row);
+                }
+            }
+        }
+
+        // Initialize the application
+        function initApp() {
+            saveData(); // Save initial data
+            refreshDashboard(); // Load dashboard data
+        }
+
+        // Run initialization when page loads
+        window.addEventListener('load', initApp);
     </script>
 </body>
 </html>
